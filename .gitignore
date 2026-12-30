@@ -1,0 +1,8 @@
+# Keep original photos on this computer only (they are large, and phone photos
+# can contain the location where they were taken).
+pictures/*
+
+# Photos the website shows must be in the repo, or visitors see a broken image.
+# To add another one, copy the line below and change the file name.
+!pictures/portrait.jpg
+!pictures/calling.jpg

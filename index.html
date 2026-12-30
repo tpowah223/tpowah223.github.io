@@ -1,46 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Tiegan Powell's Website</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiegan Powell</title>
+    <meta name="description" content="Personal website of Tiegan Powell, student and researcher.">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h1 class="header">Tiegan Powell's Homepage</h1>
-    <hr>
 
-    <table class="center">
-        <tr>
-            <th><a href="index.html" target="_self" title="Home">Home</a></th>
-            <th><a href="Education.html" target="_self" title="Education">Education</a></th>
-            <th><a href="Projects.html" target="_self" title="About">Projects</a></th>
-            <th><a href="Me.html" target="_self" title="About">Get To Know Me!</a></th>
-        </tr> 
-    </table>
-    <hr>
+    <!-- 1. NAME, PICTURE, TITLES, ABSTRACT -->
+    <header class="intro">
+        <h1>Tiegan Powell</h1>
+        <div class="portrait">
+            <img src="pictures/portrait.jpg" width="800" height="800"
+             alt="Tiegan smiling, with curly hair, black glasses and a gray quarter-zip.">
+        </div>
+       <p></p>
+             <p class="abstract">
+            Welcome! I am a Physics major and student researcher at NYU, and this is my personal website. Here you can find things I
+            am interested in, am working on, want to work on, and have worked on.
+        </p>
+    </header>
 
-    <hr>
-    <h3 class="welcome">Welcome! / 欢迎! / ¡Bienvenidos! / أهلاً وسهلاً! / Bienvenue! / こんにちは </h3>
-    <hr>
+    <!-- 2. THOUGHT EXCHANGE: the items live in thoughts.js -->
+    <section class="exchange" aria-labelledby="exchange-title">
+        <div class="exchange-bar">
+            <h2 id="exchange-title">Thought Exchange</h2>
+            <button id="ticker-toggle" type="button">Halt trading</button>
+        </div>
+        <div class="ticker" id="ticker"></div>
+    </section>
 
-    <p>
-        Welcome to the landing page of my website. This is a work in progress that I started at the beginning of the summer of '24 
-        and am now starting to pick
-        up again. 
-        It started because of my desire to learn some more about the internet and different computer languages, as well as to have a place
-        to house what I am working on.
-    </p>
+    <!-- 3. BOOKSHELF: the books live in books.js. The Newton's cradle at the end
+         holds them up, and its four marbles are the links to the other pages. -->
+    <section class="reading" aria-labelledby="reading-title">
+        <h2 id="reading-title">The Library</h2>
+        <div class="shelf">
+            <ul class="books" id="books"></ul>
+            <nav class="cradle" aria-label="Pages">
+                <svg id="cradle" viewBox="0 0 510 316">
+                <defs>
+                    <radialGradient id="brass" cx="0.36" cy="0.3" r="0.75">
+                        <stop offset="0" stop-color="#ffedc9"/>
+                        <stop offset="0.45" stop-color="#f3b45c"/>
+                        <stop offset="1" stop-color="#a9541a"/>
+                    </radialGradient>
+                </defs>
+                <path class="frame" d="M14 300V24a10 10 0 0 1 10-10H486a10 10 0 0 1 10 10V300"/>
+                <rect class="base" x="0" y="298" width="510" height="18" rx="3"/>
+                <a class="marble" href="projects.html">
+                    <line x1="123" y1="24" x2="123" y2="190"/>
+                    <circle cx="123" cy="234" r="44"/>
+                    <text x="123" y="234">Projects</text>
+                </a>
+                <a class="marble" href="writing.html">
+                    <line x1="211" y1="24" x2="211" y2="190"/>
+                    <circle cx="211" cy="234" r="44"/>
+                    <text x="211" y="234">Writing</text>
+                </a>
+                <a class="marble" href="resume.html">
+                    <line x1="299" y1="24" x2="299" y2="190"/>
+                    <circle cx="299" cy="234" r="44"/>
+                    <text x="299" y="234">Resume</text>
+                </a>
+                <a class="marble" href="contact.html">
+                    <line x1="387" y1="24" x2="387" y2="190"/>
+                    <circle cx="387" cy="234" r="44"/>
+                    <text x="387" y="234">Contact</text>
+                </a>
+                </svg>
+            </nav>
+        </div>
+    </section>
 
-    <p>I have also always been a fan of these super simple HTML websites, and always wanted to make my own.
-    </p>
-
-    <br>
-
-    <img 
-        class="welcome_image" src="pictures/silly_face.JPG" 
-        alt="Me as a young lad being silly and sticking out my tongue. I am wearing a Green Bay Packers t-shirt."
-    />
+    <script src="thoughts.js"></script>
+    <script src="ticker.js"></script>
+    <script src="books.js"></script>
+    <script src="bookshelf.js"></script>
+    <script src="cradle.js"></script>
 </body>
 </html>

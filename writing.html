@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Writing | Tiegan Powell</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Pages">
+        <a href="index.html">Tiegan Powell</a>
+        <a href="projects.html">Projects</a>
+        <a href="writing.html" aria-current="page">Writing</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main class="page">
+        <h1>Writing</h1>
+
+        <div class="sort">
+            <button type="button" id="by-date" aria-pressed="true">By date</button>
+            <button type="button" id="by-topic" aria-pressed="false">By topic</button>
+        </div>
+
+        <!-- The pieces themselves are listed in posts.js -->
+        <div id="posts"></div>
+    </main>
+
+    <script src="posts.js"></script>
+    <script src="writing.js"></script>
+</body>
+</html>
