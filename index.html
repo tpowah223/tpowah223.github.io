@@ -23,7 +23,10 @@
         </p>
     </header>
 
-    <!-- 2. THOUGHT EXCHANGE: the items live in thoughts.js -->
+    <!-- 2. THOUGHT EXCHANGE: switched off for now. To bring it back, delete the two
+         lines marked EXCHANGE OFF here, and the two near the bottom of this file.
+         The items live in thoughts.js -->
+    <!-- EXCHANGE OFF
     <section class="exchange" aria-labelledby="exchange-title">
         <div class="exchange-bar">
             <h2 id="exchange-title">Thought Exchange</h2>
@@ -31,11 +34,12 @@
         </div>
         <div class="ticker" id="ticker"></div>
     </section>
+    EXCHANGE OFF -->
 
     <!-- 3. BOOKSHELF: the books live in books.js. The Newton's cradle at the end
          holds them up, and its four marbles are the links to the other pages. -->
     <section class="reading" aria-labelledby="reading-title">
-        <h2 id="reading-title">The Library</h2>
+        <h2 id="reading-title"></h2>
         <div class="shelf">
             <ul class="books" id="books"></ul>
             <nav class="cradle" aria-label="Pages">
@@ -49,33 +53,39 @@
                 </defs>
                 <path class="frame" d="M14 300V24a10 10 0 0 1 10-10H486a10 10 0 0 1 10 10V300"/>
                 <rect class="base" x="0" y="298" width="510" height="18" rx="3"/>
-                <a class="marble" href="projects.html">
+                <a class="marble" href="projects.html" aria-label="Projects">
                     <line x1="123" y1="24" x2="123" y2="190"/>
                     <circle cx="123" cy="234" r="44"/>
-                    <text x="123" y="234">Projects</text>
+                    <title>Projects</title>
+                    <g class="icon" transform="translate(123 234)"><g transform="rotate(40)"><path d="M0-27C11-18 13-5 9 11H-9C-13-5-11-18 0-27Z"/><path d="M-12-1-20 12V20L-10 13ZM12-1 20 12V20L10 13ZM-5 15H5L0 27Z"/><circle class="hole" cy="-8" r="4.5"/></g></g>
                 </a>
-                <a class="marble" href="writing.html">
+                <a class="marble" href="writing.html" aria-label="Writing">
                     <line x1="211" y1="24" x2="211" y2="190"/>
                     <circle cx="211" cy="234" r="44"/>
-                    <text x="211" y="234">Writing</text>
+                    <title>Writing</title>
+                    <g class="icon" transform="translate(211 234)"><path class="line" d="M2-19H-21V21H19V-2"/><g transform="translate(6 -7) rotate(45)"><path d="M-5-26H5V-20H-5ZM-5-17H5V9L0 19-5 9Z"/></g></g>
                 </a>
-                <a class="marble" href="resume.html">
+                <a class="marble" href="resume.html" aria-label="Resume">
                     <line x1="299" y1="24" x2="299" y2="190"/>
                     <circle cx="299" cy="234" r="44"/>
-                    <text x="299" y="234">Resume</text>
+                    <title>Resume</title>
+                    <g class="icon" transform="translate(299 234)"><path class="line" d="M-17-24H6L17-13V24H-17ZM-8-6H8M-8 4H8M-8 14H3"/></g>
                 </a>
-                <a class="marble" href="contact.html">
+                <a class="marble" href="contact.html" aria-label="Contact">
                     <line x1="387" y1="24" x2="387" y2="190"/>
                     <circle cx="387" cy="234" r="44"/>
-                    <text x="387" y="234">Contact</text>
+                    <title>Contact</title>
+                    <g class="icon" transform="translate(387 234)"><path transform="scale(2.5) translate(-12 -12)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>
                 </a>
                 </svg>
             </nav>
         </div>
     </section>
 
+    <!-- EXCHANGE OFF
     <script src="thoughts.js"></script>
     <script src="ticker.js"></script>
+    EXCHANGE OFF -->
     <script src="books.js"></script>
     <script src="bookshelf.js"></script>
     <script src="cradle.js"></script>

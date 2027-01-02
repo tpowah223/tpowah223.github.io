@@ -1,13 +1,13 @@
 /* COLORS: change these to change the whole site */
 :root {
-    --sky-top: #6e1a1c;
-    --sky-bottom: #b83c1a;
+    --sky-top: #12295c;
+    --sky-bottom: #000000;
     --text: #fff1e0;
-    --board: #190b09;
+    --board: #000000;
     --board-text: #ffc46b;
     --up: #7ddc8a;
     --down: #ff8f7d;
-    --wood: #3d1a10;
+    --wood: #6f4028;
 }
 
 * { box-sizing: border-box; }
@@ -25,14 +25,11 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
-/* LANDING PAGE: name, picture, titles, abstract.
-   The sunset sinks into the black of the Thought Exchange, then rises out of it. */
+/* LANDING PAGE: name, picture, titles, abstract */
 .intro {
-    padding: 3rem 1.25rem 7rem;
+    padding: 3rem 1.25rem 2.5rem;
     overflow-x: clip;
     text-align: center;
-    background: linear-gradient(
-        var(--sky-top), var(--sky-bottom) 45%, var(--sky-top) 78%, var(--board));
 }
 .intro h1 {
     position: relative;
@@ -48,7 +45,7 @@ a { color: inherit; }
     margin: 0 auto;
 }
 .portrait img { display: block; width: 100%; height: auto; }
-/* A blurred copy behind the photo, so its edge colors spill into the sunset */
+/* A blurred copy behind the photo, so its edge colors spill into the background */
 .portrait::before {
     content: "";
     position: absolute;
@@ -97,9 +94,8 @@ a { color: inherit; }
    less on a narrow one, so the books and cradle shrink together. */
 .reading {
     container-type: inline-size;
-    padding: 7rem 1rem 6rem;
+    padding: 2.5rem 1rem 6rem;
     overflow-x: clip;
-    background: linear-gradient(var(--board), var(--sky-top) 35%, var(--sky-bottom));
 }
 .reading h2 { margin: 0 0 2rem; text-align: center; font-size: 1.8rem; }
 .shelf {
@@ -144,25 +140,20 @@ a { color: inherit; }
 .cradle { flex: none; width: calc(510 * var(--u)); }
 .cradle svg { display: block; width: 100%; height: auto; overflow: visible; }
 .frame { fill: none; stroke: #e9c79a; stroke-width: 8; }
-.base { fill: var(--board); }
+.base { fill: #33221b; }
 .marble { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .marble:active { cursor: grabbing; }
 .marble line { stroke: var(--text); stroke-width: 1.5; }
 .marble circle { fill: url(#brass); stroke: #7d3a10; stroke-width: 1; }
-.marble text {
-    fill: #2a0d08;
-    font-size: 19px;
-    font-weight: bold;
-    text-anchor: middle;
-    dominant-baseline: central;
-}
+.icon { fill: #2a0d08; }
+.icon .line { fill: none; stroke: #2a0d08; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.icon .hole { fill: #f3b45c; }
 .marble:focus { outline: none; }
-.marble:hover text { text-decoration: underline; }
+.marble:hover circle:not(.hole) { stroke: var(--text); stroke-width: 4; }
 .marble:focus-visible circle { stroke: var(--text); stroke-width: 5; }
-.marble-names { display: none; }
 
 @container (max-width: 38rem) {
-    /* Phones: slim spines with the title only, and page names under the shelf */
+    /* Phones: slim spines with the title only */
     .shelf { padding: 0 8px 0 0; border-width: 0 0 10px 10px; }
     .books { font-size: 12px; }
     .books li {
@@ -172,16 +163,8 @@ a { color: inherit; }
         padding: 0.5em 0.1em;
         white-space: nowrap;
     }
-    .books span, .marble text { display: none; }
+    .books span { display: none; }
     .cradle { width: min(330px, 100cqw - 152px); }
-    .marble-names {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.25rem 1.25rem;
-        margin-top: 1.25rem;
-    }
-    .marble-names a { padding: 0.4rem 0; }
 }
 
 /* INNER PAGES */
@@ -222,11 +205,13 @@ a { color: inherit; }
 .pdf { display: block; width: 100%; height: 85vh; border: 0; background: #fff; }
 @media (max-width: 40rem) { .pdf { display: none; } } /* phones open the PDF link instead */
 
-/* CONTACT */
+/* CONTACT
+   The photo follows both the width and height of the screen, which keeps it
+   under a quarter of the screen whichever way a phone or tablet is turned. */
 .contact { display: grid; gap: 2rem; }
-.contact img { display: block; width: 100%; height: auto; }
-@media (min-width: 44rem) {
-    .contact { grid-template-columns: 1fr 1fr; align-items: center; }
+.contact img { display: block; width: min(20rem, 50vw, 35vh); height: auto; }
+@media (min-width: 34rem) {
+    .contact { grid-template-columns: auto 1fr; align-items: center; }
 }
 
 /* For visitors whose device asks for less motion: a list you scroll by hand */
